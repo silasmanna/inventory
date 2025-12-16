@@ -1,0 +1,374 @@
+/* src/components/Sales.css - COMPLETE NEW STYLES */
+
+/* --- BASE STYLES --- */
+.sales-page-view {
+  padding: 30px;
+  background-color: #f8f8f8;
+  min-height: calc(100vh - 60px); /* Adjust based on your header height */
+  color: #333;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.sales-page-view h1 {
+  font-size: 2.2em;
+  color: #00bcd4;
+  margin-bottom: 20px;
+}
+
+.sales-page-view h3 {
+  border-bottom: 2px solid #ddd;
+  padding-bottom: 10px;
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-size: 1.4em;
+  font-weight: 600;
+}
+
+/* --- DARK MODE OVERRIDES --- */
+.sales-page-view.dark-mode {
+  background-color: #1a1a1a;
+  color: #f4f4f4;
+}
+
+.sales-page-view.dark-mode h1 {
+  color: #00bcd4;
+}
+
+.sales-page-view.dark-mode h3 {
+  border-bottom: 2px solid #333;
+  color: #ccc;
+}
+
+/* --- LAYOUT GRID (Desktop/Tablet) --- */
+.sales-content-wrapper {
+  display: grid;
+  /* Two columns: 2/3 width for input/lookup, 1/3 for cart */
+  grid-template-columns: 2fr 1fr;
+  gap: 30px;
+  align-items: flex-start; /* Keeps columns contained */
+}
+
+.input-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 25px; /* Spacing between the Scan Area and Manual Lookup */
+}
+
+/* --- CARD PANELS (General Styling) --- */
+.card-panel {
+  background-color: #ffffff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+/* 🌙 Dark Mode Panel Styling */
+.sales-page-view.dark-mode .card-panel {
+  background-color: #2c2c2c;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.panel-divider {
+  border: none;
+  border-top: 1px solid #eee;
+  margin: 25px 0;
+}
+
+.sales-page-view.dark-mode .panel-divider {
+  border-top: 1px solid #444;
+}
+
+/* --- INPUT FIELDS & SELECTS (General) --- */
+input[type="text"],
+input[type="number"],
+.product-dropdown,
+.category-select {
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1em;
+  transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+}
+
+/* 🌙 Dark Mode Inputs */
+.sales-page-view.dark-mode input,
+.sales-page-view.dark-mode select {
+  background-color: #3e3e3e;
+  color: #f4f4f4;
+  border-color: #555;
+}
+
+.barcode-scanner-form {
+  display: flex;
+  margin-bottom: 15px;
+}
+
+.barcode-input-field {
+  width: 100%;
+  font-size: 1.2em;
+}
+
+/* --- TABS --- */
+.scan-mode-tabs {
+  display: flex;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #ddd;
+}
+
+.mode-tab {
+  padding: 10px 15px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 1em;
+  color: #666;
+  border-bottom: 3px solid transparent;
+  transition: color 0.2s, border-bottom 0.2s;
+}
+
+.mode-tab:hover {
+  color: #00bcd4;
+}
+
+.active-tab {
+  color: #00bcd4 !important;
+  border-bottom: 3px solid #00bcd4 !important;
+  font-weight: 600;
+}
+
+.sales-page-view.dark-mode .mode-tab {
+  color: #ccc;
+}
+.sales-page-view.dark-mode .mode-tab:hover {
+  color: #00bcd4;
+}
+
+/* --- CAMERA VIEW --- */
+.camera-scan-view {
+  text-align: center;
+}
+
+.webcam-container {
+  max-width: 400px;
+  margin: 10px auto;
+  border: 3px dashed #00bcd4; /* Focus indicator */
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.camera-tip {
+  color: #888;
+}
+
+.sales-page-view.dark-mode .camera-tip {
+  color: #aaa;
+}
+
+.btn-scan {
+  padding: 12px 25px;
+  background-color: #00bcd4;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1.1em;
+  margin-top: 15px;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-scan:hover {
+  background-color: #00a4b7;
+}
+
+/* --- IMAGE UPLOAD VIEW --- */
+.upload-scan-view {
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  text-align: center;
+}
+.sales-page-view.dark-mode .upload-scan-view {
+  border-color: #444;
+}
+
+.file-input {
+  margin-top: 15px;
+  display: block;
+  width: 100%;
+}
+
+/* --- MANUAL LOOKUP (Filters & Selection) --- */
+.filters {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.filters input,
+.filters select {
+  flex: 1;
+}
+
+.product-dropdown {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.product-actions {
+  margin-top: 15px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.product-actions input {
+  width: 70px;
+  text-align: center;
+}
+
+/* --- BUTTON STYLING (Your original .btn-sales, enhanced) --- */
+.btn-sales {
+  padding: 8px 16px;
+  background-color: #4caf50; /* Green */
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1em;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-sales:hover {
+  background-color: #45a049;
+  transform: scale(1.02);
+}
+
+.btn-sales:active {
+  transform: scale(0.98);
+}
+
+.btn-checkout {
+  width: 100%;
+  font-size: 1.2em;
+  padding: 12px;
+  margin-top: 20px;
+  background-color: #00bcd4; /* Use the primary color for checkout */
+}
+.btn-checkout:hover {
+  background-color: #00a4b7;
+}
+
+/* --- CART STYLING --- */
+.cart-list {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 20px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px dashed #ddd;
+  font-size: 0.95em;
+}
+
+.sales-page-view.dark-mode .cart-item {
+  border-bottom-color: #555;
+}
+
+.item-name {
+  flex-grow: 1;
+  font-weight: 500;
+}
+
+.item-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.item-controls input[type="number"] {
+  width: 45px;
+  padding: 3px 5px;
+  text-align: center;
+}
+
+.item-price {
+  font-weight: 600;
+  min-width: 65px; /* Ensure price column aligns */
+  text-align: right;
+  margin-left: 10px;
+}
+
+.btn-remove {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1em;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.btn-remove:hover {
+  opacity: 1;
+  color: #ff4d4d;
+}
+
+/* --- CHECKOUT SUMMARY --- */
+.checkout-summary p {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+  border-top: 1px solid #eee;
+  margin: 0;
+}
+
+.sales-page-view.dark-mode .checkout-summary p {
+  border-top: 1px solid #444;
+}
+
+.total-row {
+  font-size: 1.2em;
+  font-weight: 700;
+  color: #28a745; /* Green total */
+}
+
+.empty-cart-message {
+  text-align: center;
+  padding: 20px 0;
+  color: #999;
+}
+
+.error-text {
+  color: #ff4d4d; /* Red for errors */
+  font-weight: 600;
+}
+.success-text {
+  color: #28a745; /* Green for success */
+  font-weight: 600;
+}
+
+/* ======================================= */
+/* ====== MOBILE RESPONSIVENESS (<= 900px) ===== */
+/* ======================================= */
+
+@media (max-width: 900px) {
+  .sales-page-view {
+    padding: 20px;
+  }
+
+  /* Stack columns vertically on smaller screens */
+  .sales-content-wrapper {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .filters {
+    /* Stack filters/search on very small screens */
+    flex-direction: column;
+    gap: 10px;
+  }
+}

@@ -1,38 +1,1023 @@
-.App {
+/* Container for the product list */
+.container {
+  padding: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Headings */
+h2 {
   text-align: center;
+  margin-bottom: 20px;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* Search and filter inputs */
+.search-input {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  margin-right: 10px;
+  width: 200px;
+  max-width: 100%;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.category-select {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 16px;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* Product card/list item */
+.product-card {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  background-color: #fff;
   display: flex;
   flex-direction: column;
+}
+
+/* Product info row */
+.product-info {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  gap: 8px;
+}
+
+/* Product details text */
+.product-details {
+  display: flex;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: #000; /* default black for light mode */
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* Dark mode override for product text */
+.dark-mode .product-details {
+  color: #fff; /* white text in dark mode */
+}
+
+/* Buttons */
+.btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.btn-edit {
+  background-color: #2196f3;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.btn-delete {
+  background-color: #f44336;
+  color: white;
 }
 
-@keyframes App-logo-spin {
+/* Badge for the latest product */
+.badge-new {
+  background-color: #4caf50;
+  color: white;
+  font-size: 0.7rem;
+  border-radius: 6px;
+  padding: 2px 6px;
+  margin-left: 8px;
+}
+
+/* Inline edit form below product */
+.inline-edit {
+  margin-top: 10px;
+}
+
+/* Messages */
+.message {
+  text-align: center;
+  margin-top: 10px;
+  font-weight: 500;
+}
+
+.message-success {
+  color: green;
+}
+
+.message-error {
+  color: red;
+}
+
+/* No matching products text */
+.no-products {
+  text-align: center;
+  color: #777;
+  margin-top: 20px;
+  font-size: 0.95rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .search-input {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+  .product-info {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .btn {
+    flex: 1 1 100%;
+  }
+}
+/* Container for add product form */
+.add-product-container {
+  padding: 20px;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+/* Heading */
+.add-product-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Form styling */
+.add-product-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Input fields */
+.input-field {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+}
+
+/* Button */
+.btn-add {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background-color: #2196f3;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* Message */
+.message {
+  text-align: center;
+  margin-top: 15px;
+  font-weight: 500;
+}
+
+.message-success {
+  color: green;
+}
+
+.message-error {
+  color: red;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .add-product-container {
+    padding: 15px;
+  }
+  .add-product-form {
+    padding: 15px;
+  }
+  .input-field {
+    font-size: 0.95rem;
+  }
+  .btn-add {
+    font-size: 0.95rem;
+    padding: 10px;
+  }
+}
+
+/* Edit product container */
+.edit-product-container {
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  background-color: #f9f9f9;
+  margin-top: 10px;
+  max-width: 500px;
+  margin-inline: auto;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Heading */
+.edit-product-container h3 {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+/* Form styling */
+.edit-product-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Input fields */
+.edit-input-field {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  width: 100%;
+}
+
+.edit-input-field.low-quantity {
+  border-color: red;
+  color: red;
+}
+
+/* Buttons container */
+.edit-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* Buttons */
+.btn-edit-save {
+  background-color: #007bff;
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.btn-edit-cancel {
+  background-color: #6c757d;
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+/* Message */
+.message {
+  margin-top: 15px;
+  text-align: center;
+  font-weight: 500;
+}
+
+.message-success {
+  color: green;
+}
+
+.message-error {
+  color: red;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .edit-product-container {
+    padding: 15px;
+  }
+  .edit-input-field {
+    font-size: 14px;
+    padding: 8px;
+  }
+  .btn-edit-save,
+  .btn-edit-cancel {
+    font-size: 14px;
+    padding: 8px 16px;
+  }
+}
+
+/* Modal overlay with blur */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(5px); /* Blur background */
+  background-color: rgba(0, 0, 0, 0.4); /* Slight dark overlay */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease-in-out;
+  padding: 10px; /* small padding for mobile */
+  box-sizing: border-box;
+}
+
+/* Modal content box */
+.modal-content {
+  background-color: #fff;
+  padding: 25px 30px;
+  border-radius: 12px;
+  max-width: 400px;
+  width: 100%; /* allow it to shrink on small screens */
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+  transform: scale(0.9);
+  animation: scaleUp 0.2s forwards;
+  box-sizing: border-box;
+}
+
+/* Modal text and buttons */
+.modal-content p {
+  font-size: 1rem;
+  margin-bottom: 20px;
+  word-wrap: break-word;
+}
+
+/* Modal buttons container */
+.modal-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap; /* buttons wrap on small screens */
+}
+
+/* Delete button */
+.modal-content .btn-delete {
+  background-color: #dc3545;
+  color: #fff;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  flex: 1 1 100px; /* flexible width */
+}
+
+/* Cancel button */
+.btn-cancel {
+  background-color: #6c757d;
+  color: #fff;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  flex: 1 1 100px; /* flexible width */
+}
+
+/* Smooth fade-in overlay */
+@keyframes fadeIn {
   from {
-    transform: rotate(0deg);
+    opacity: 0;
   }
   to {
-    transform: rotate(360deg);
+    opacity: 1;
   }
+}
+
+/* Scale up modal */
+@keyframes scaleUp {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Responsive adjustments for small screens */
+@media (max-width: 480px) {
+  .modal-content {
+    padding: 20px 15px;
+  }
+
+  .modal-content p {
+    font-size: 0.95rem;
+  }
+
+  .modal-buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .modal-content .btn-delete,
+  .btn-cancel {
+    width: 100%;
+    padding: 12px;
+  }
+}
+
+.low-stock {
+  border-left: 4px solid red;
+}
+
+.badge-low-stock {
+  background-color: #ff9800;
+  color: white;
+  font-size: 0.7rem;
+  border-radius: 6px;
+  padding: 2px 6px;
+  margin-left: 8px;
+}
+/* Sort select dropdown */
+.sort-select {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  margin-left: 10px;
+  max-width: 200px;
+}
+
+/* Low stock highlight (optional for inline display) */
+.product-card.low-stock {
+  border-left: 4px solid red;
+}
+
+/* Low stock badge */
+.badge-low-stock {
+  background-color: #ff9800;
+  color: white;
+  font-size: 0.7rem;
+  border-radius: 6px;
+  padding: 2px 6px;
+  margin-left: 6px;
+}
+
+/* Responsive adjustments for filter/sort row */
+@media (max-width: 600px) {
+  .filters {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .sort-select {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+/* Dark mode base */
+.dark-mode {
+  background-color: #121212;
+  color: #f0f0f0;
+}
+
+/* Header */
+.dark-mode .app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background-color: #1e1e1e;
+  border-bottom: 1px solid #333;
+}
+
+/* Dark mode toggle button */
+.dark-mode-toggle {
+  background-color: #333;
+  color: #f0f0f0;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+/* Dark mode for product cards and forms */
+.dark-mode .product-card,
+.dark-mode .add-product-form,
+.dark-mode .edit-product-container,
+.dark-mode .edit-product-form,
+.dark-mode .modal-content {
+  background-color: #1e1e1e;
+  color: #f0f0f0;
+  border-color: #333;
+}
+
+/* Inputs */
+.dark-mode input,
+.dark-mode select {
+  background-color: #2c2c2c;
+  color: #f0f0f0;
+  border: 1px solid #555;
+}
+
+/* Buttons */
+.dark-mode .btn,
+.dark-mode .btn-edit,
+.dark-mode .btn-delete,
+.dark-mode .btn-add,
+.dark-mode .btn-edit-save,
+.dark-mode .btn-edit-cancel,
+.dark-mode .btn-cancel {
+  border: none;
+}
+
+.dark-mode .btn-edit {
+  background-color: #3a7efc;
+}
+
+.dark-mode .btn-delete,
+.dark-mode .modal-content .btn-delete {
+  background-color: #e74c3c;
+}
+
+.dark-mode .btn-add {
+  background-color: #3a7efc;
+}
+
+.dark-mode .btn-edit-save {
+  background-color: #3a7efc;
+}
+
+.dark-mode .btn-edit-cancel,
+.dark-mode .btn-cancel {
+  background-color: #555;
+}
+
+/* Badges */
+.dark-mode .badge-new {
+  background-color: #4caf50;
+}
+
+.dark-mode .badge-low-stock {
+  background-color: #ff9800;
+  color: #fff;
+}
+
+/* Modal overlay */
+.dark-mode .modal-overlay {
+  background-color: rgba(0, 0, 0, 0.6);
+}
+/* App container */
+.app {
+  background-color: #f9f9f9;
+  color: #000;
+  min-height: 100vh;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* Dark mode */
+.dark-mode.app {
+  background-color: #121212;
+  color: #f0f0f0;
+}
+
+/* Header */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+  border-bottom: 1px solid #ccc;
+  transition: border-color 0.3s;
+}
+
+.dark-mode .app-header {
+  border-color: #333;
+}
+
+/* Main content container */
+.app-main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px 20px 20px;
+}
+
+/* Dark mode toggle button */
+.btn-toggle-dark {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #2196f3;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.btn-toggle-dark .icon {
+  font-size: 1.1rem;
+}
+
+.btn-toggle-dark:hover {
+  background-color: #1976d2;
+}
+
+.dark-mode .btn-toggle-dark {
+  background-color: #555;
+  color: #f0f0f0;
+}
+
+.dark-mode .btn-toggle-dark:hover {
+  background-color: #777;
+}
+/* === LOGIN PAGE STYLES (Light + Dark Mode Compatible) === */
+.login-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: rgba(240, 242, 245, 0.8);
+  backdrop-filter: blur(8px);
+  padding: 20px;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.login-page .auth-container {
+  background: #ffffff;
+  padding: 40px 35px;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.login-page .auth-container h2 {
+  margin-bottom: 20px;
+  font-size: 1.8rem;
+  color: #111827;
+}
+
+.login-page .auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.login-page .input-field {
+  width: 100%;
+  padding: 12px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #f9fafb;
+  color: #111827;
+  transition: all 0.2s ease;
+}
+
+.login-page .input-field:focus {
+  outline: none;
+  border-color: #2563eb;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.login-page .btn-auth {
+  background: #2563eb;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.login-page .btn-auth:hover {
+  background: #1e40af;
+}
+
+.login-page .message {
+  margin-top: 14px;
+  font-size: 14px;
+  color: #dc2626;
+}
+
+.login-page p {
+  margin-top: 18px;
+  font-size: 14px;
+  color: #374151;
+}
+
+.login-page a {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.login-page a:hover {
+  text-decoration: underline;
+}
+
+/* === DARK MODE === */
+.dark-mode .login-page {
+  background: #1e293b;
+}
+
+.dark-mode .login-page .auth-container {
+  background: #111827;
+  color: #e5e7eb;
+  box-shadow: 0 4px 16px rgba(255, 255, 255, 0.05);
+}
+
+.dark-mode .login-page .auth-container h2 {
+  color: #f3f4f6;
+}
+
+.dark-mode .login-page .input-field {
+  background: #1f2937;
+  border: 1px solid #374151;
+  color: #f9fafb;
+}
+
+.dark-mode .login-page .input-field:focus {
+  background: #111827;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+}
+
+.dark-mode .login-page p {
+  color: #d1d5db;
+}
+
+.dark-mode .login-page a {
+  color: #3b82f6;
+}
+
+/* === Responsive === */
+@media (max-width: 480px) {
+  .login-page .auth-container {
+    padding: 30px 24px;
+  }
+}
+/* === SIGNUP PAGE STYLES (Light + Dark Mode Compatible) === */
+.signup-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: rgba(240, 242, 245, 0.8);
+  backdrop-filter: blur(8px);
+  padding: 20px;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.signup-page .auth-container {
+  background: #ffffff;
+  padding: 40px 35px;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.signup-page .auth-container h2 {
+  margin-bottom: 20px;
+  font-size: 1.8rem;
+  color: #111827;
+}
+
+.signup-page .auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.signup-page .input-field {
+  width: 100%;
+  padding: 12px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #f9fafb;
+  color: #111827;
+  transition: all 0.2s ease;
+}
+
+.signup-page .input-field:focus {
+  outline: none;
+  border-color: #2563eb;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.signup-page .btn-auth {
+  background: #2563eb;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.signup-page .btn-auth:hover {
+  background: #1e40af;
+}
+
+.signup-page .message {
+  margin-top: 14px;
+  font-size: 14px;
+  color: #dc2626;
+}
+
+.signup-page p {
+  margin-top: 18px;
+  font-size: 14px;
+  color: #374151;
+}
+
+.signup-page a {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.signup-page a:hover {
+  text-decoration: underline;
+}
+
+/* === DARK MODE === */
+.dark-mode .signup-page {
+  background: #1e293b;
+}
+
+.dark-mode .signup-page .auth-container {
+  background: #111827;
+  color: #e5e7eb;
+  box-shadow: 0 4px 16px rgba(255, 255, 255, 0.05);
+}
+
+.dark-mode .signup-page .auth-container h2 {
+  color: #f3f4f6;
+}
+
+.dark-mode .signup-page .input-field {
+  background: #1f2937;
+  border: 1px solid #374151;
+  color: #f9fafb;
+}
+
+.dark-mode .signup-page .input-field:focus {
+  background: #111827;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+}
+
+.dark-mode .signup-page p {
+  color: #d1d5db;
+}
+
+.dark-mode .signup-page a {
+  color: #3b82f6;
+}
+
+/* === Responsive === */
+@media (max-width: 480px) {
+  .signup-page .auth-container {
+    padding: 30px 24px;
+  }
+}
+/* === LOGOUT BUTTON === */
+.btn-logout {
+  background-color: #ef4444; /* Red tone */
+  color: #fff;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.btn-logout:hover {
+  background-color: #dc2626;
+  transform: scale(1.03);
+}
+
+.btn-logout:active {
+  transform: scale(0.97);
+}
+
+/* === DARK MODE === */
+.dark-mode .btn-logout {
+  background-color: #b91c1c;
+  color: #f9fafb;
+}
+
+.dark-mode .btn-logout:hover {
+  background-color: #ef4444;
+}
+
+.dark-mode .btn-logout:active {
+  transform: scale(0.97);
+}
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 500;
+  margin-right: 15px;
+}
+
+.user-role {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.container {
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 0 20px;
+  font-family: Arial, sans-serif;
+}
+
+.filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.filters input,
+.filters select {
+  padding: 5px 10px;
+  font-size: 14px;
+}
+.log-card {
+  border-radius: 5px;
+  padding: 10px;
+  margin-bottom: 10px;
+  color: #000;
+  transition: background-color 0.3s ease;
+}
+
+.log-card:hover {
+  opacity: 0.9;
+}
+
+.log-header {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  color: #000;
+}
+
+.log-details {
+  padding: 10px;
+  border-top: 1px solid #ccc;
+  margin-top: 5px;
+  background: rgba(255, 255, 255, 0.6);
+}
+.activityLog-btn {
+  padding: 10px 20px;
+  background-color: #2196f3;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.activityLog-btn:hover {
+  background-color: #1976d2;
+  transform: translateY(-2px);
+}
+
+.activityLog-btn:active {
+  background-color: #1565c0;
+  transform: translateY(0);
+}
+
+.dark-mode .activityLog-btn {
+  background-color: #3a7efc;
+  color: #fff;
+}
+
+.dark-mode .activityLog-btn:hover {
+  background-color: #2f6fd1;
+}
+
+.dark-mode .activityLog-btn:active {
+  background-color: #2559a3;
 }
